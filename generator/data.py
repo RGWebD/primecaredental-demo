@@ -10,7 +10,10 @@ PLAZA='Kingsley Bellair Crossing'
 LAT=30.1661227; LNG=-81.7288632
 GMAPS='https://www.google.com/maps/place/Prime+Care+Dental+-+Dr.+Mary+Rose+Alon-Alon+%26+Dr.+Claire+Alon-Alon+Sayoc/@30.1661227,-81.7288632,17z/data=!4m6!3m5!1s0x88e5c5d17f24a9c9:0xa7e725e75542656d!8m2!3d30.1661227!4d-81.7288632'
 DIR='https://www.google.com/maps/dir/?api=1&destination=Prime+Care+Dental%2C+1555+Kingsley+Ave+Ste+306%2C+Orange+Park%2C+FL+32073'
-MAPEMBED=f'https://maps.google.com/maps?q={LAT},{LNG}&z=17&output=embed'
+GBP_CID='12098680599452214637'   # = 0xa7e725e75542656d from the resolved place URL
+GBP=f'https://www.google.com/maps?cid={GBP_CID}'
+GBP_SHORT='https://maps.app.goo.gl/o13nna44fkwyPAoj7'
+MAPEMBED=f'https://maps.google.com/maps?cid={GBP_CID}&z=17&output=embed'   # embeds the same GBP place card
 NEXTDOOR='https://nextdoor.com/pages/prime-care-dental-orange-park-fl/'
 OLDSITE='http://www.primecaredentalorangepark.com/'
 CARECREDIT='https://www.carecredit.com/'

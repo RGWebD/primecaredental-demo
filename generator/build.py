@@ -103,8 +103,8 @@ def ftr():
     return f'''<footer class="ftr"><div class="wrap"><div class="g">
 <div><a class="logo" href="index.html"><img src="assets/logo-h-light-on-dark.svg" width="342" height="100" alt="{NAME}" loading="lazy"></a><p style="max-width:34ch;margin:0">General &amp; cosmetic dentistry in Orange Park, inside {PLAZA}.</p></div>
 <div><h4>Pages</h4><ul>{''.join(f'<li><a href="{h}">{t}</a></li>' for h,t in NAV)}</ul></div>
-<div><h4>Visit</h4><ul><li>{ST}</li><li>{CITY}, {REGION} {ZIP}</li><li><a href="{TEL}">{PHONE}</a></li><li>Fax {FAX}</li><li><a href="{DIR}" rel="noopener" target="_blank">Get directions</a></li></ul></div>
-<div><h4>Hours</h4><ul class="fh"><li>Mon–Wed · 8:30 AM – 5 PM</li><li>Thu · 8:30 AM – 12 PM</li><li>Fri–Sun · Closed</li></ul></div></div>
+<div><h4>Visit</h4><ul><li>{ST}</li><li>{CITY}, {REGION} {ZIP}</li><li><a href="{TEL}">{PHONE}</a></li><li>Fax {FAX}</li><li><a href="{DIR}" rel="noopener" target="_blank">Get directions</a></li><li><a class="gbp" href="{GBP}" target="_blank" rel="noopener">Find us on Google ↗</a></li></ul></div>
+<div><h4>Hours</h4><ul class="fh"><li>Mon–Wed · 8:30 AM – 5 PM</li><li>Thu · 8:30 AM – 12 PM</li><li>Fri–Sun · Closed</li><li><a class="gbp" href="{GBP}" target="_blank" rel="noopener">See our Google reviews ↗</a></li></ul></div></div>
 <div class="bot"><span>© 2026 {LEGAL} · {ADDR}</span><span>Design preview by <a href="https://github.com/RGWebD" rel="noopener">RGWebD</a></span></div></div></footer>
 <div class="mbar">{call_btn(txt="Call",attrs="")}{req_btn('call',"Request a time")}</div>
 <aside class="demo" aria-label="Design preview notice"><a href="https://github.com/RGWebD" rel="noopener">Design preview by RGWebD</a><button type="button" aria-label="Hide preview notice">×</button></aside>'''
@@ -114,8 +114,8 @@ def ld_business():
     return {"@context":"https://schema.org","@type":"Dentist","@id":BASE+"#practice","name":NAME,"legalName":LEGAL,"alternateName":GNAME,"url":BASE,"telephone":"+1-904-215-2199","faxNumber":"+1-904-215-2188","email":EMAIL,
       "image":BASE+"assets/og-image.jpg","logo":BASE+"assets/icon-512.png",
       "address":{"@type":"PostalAddress","streetAddress":ST,"addressLocality":CITY,"addressRegion":REGION,"postalCode":ZIP,"addressCountry":"US"},
-      "geo":{"@type":"GeoCoordinates","latitude":LAT,"longitude":LNG},"hasMap":GMAPS,"openingHoursSpecification":days,
-      "sameAs":[GMAPS,NEXTDOOR,OLDSITE],"foundingDate":"1998-04-27","paymentAccepted":"Cash, Personal checks, Money orders, Credit cards, CareCredit",
+      "geo":{"@type":"GeoCoordinates","latitude":LAT,"longitude":LNG},"hasMap":GBP,"openingHoursSpecification":days,
+      "sameAs":[GBP,GBP_SHORT,GMAPS,NEXTDOOR,OLDSITE],"foundingDate":"1998-04-27","paymentAccepted":"Cash, Personal checks, Money orders, Credit cards, CareCredit",
       "amenityFeature":[{"@type":"LocationFeatureSpecification","name":a,"value":True} for a in ACCESS],
       "aggregateRating":{"@type":"AggregateRating","ratingValue":RATING,"reviewCount":NREV,"bestRating":5},"review":rv,
       "employee":[{"@type":"Person","name":d['name'],"honorificSuffix":d['cred'].replace('.',''),"jobTitle":"General dentist"} for d in DOCTORS],
@@ -182,7 +182,7 @@ home=f'''<section class="hero" data-par><span class="giant" aria-hidden="true">S
 <section class="sec dark"><div class="wrap"><p class="kick">In their words</p><h2>Patients who <span class="it">stayed.</span></h2>
 <div class="car" style="margin-top:34px"><div class="trk">{''.join(f'<div class="sl">{rq(r,"nor")}</div>' for r in [REVS[1],EXTRA_REV,REVS[4]])}</div></div>
 <div class="cdots">{''.join(f'<button type="button" aria-label="Show review {i+1}"></button>' for i in range(3))}</div>
-<p style="text-align:center;margin-top:30px"><a class="btn ghost" href="reviews.html">Read more reviews</a></p></div></section>
+<p class="ctas" style="justify-content:center;margin-top:30px"><a class="btn ghost" href="reviews.html">Read more reviews</a><a class="btn call gbp" href="{GBP}" target="_blank" rel="noopener">See all {NREV} on Google ↗</a></p></div></section>
 <section class="sec"><div class="wrap"><p class="kick">Explore</p><h2>Find your way around.</h2><div class="teas" style="margin-top:36px">
 <a class="tea" href="services.html" data-r>{pic("treatment-room","A treatment room at Prime Care Dental, with an x-ray on the monitor")}<span class="arr">{ic("arrow")}</span><h3>Services</h3><p>All eight, from cleanings to implants.</p></a>
 <a class="tea g" href="doctors.html" data-r style="transition-delay:.08s"><span class="big" aria-hidden="true">Dr.</span><span class="arr">{ic("arrow")}</span><h3>Our Doctors</h3><p>Dr. Mary Rose and Dr. Claire, with their licenses on record.</p></a>
@@ -250,7 +250,7 @@ pat+=f'''<section class="sec"><div class="wrap cards" style="grid-template-colum
 page('patients.html',f'Patient Information: Payment, CareCredit & Hours | {NAME}','How to book at Prime Care Dental in Orange Park, accepted payment, CareCredit financing, insurance questions, hours and photos of the office.',pat,[ld_business(),crumbs_ld('Patients','patients.html'),faq_ld(FAQ[3:])])
 # ================= REVIEWS =================
 rvp=phero('Reviews',f'{RATING} stars, <span class="it">{NREV} reviews.</span>','Reviews quoted word for word from Google, plus a neighbor’s recommendation from Nextdoor.','Reviews',f'<div class="pf">{pic("waiting-room","The waiting room at Prime Care Dental",eager=True)}</div>',ctas=False)
-rvp+=f'''<section class="sec"><div class="wrap"><div class="trust" style="margin:0 0 30px"><a class="tchip" href="{GMAPS}" target="_blank" rel="noopener">{stars(RATING)} <span>{RATING} average · {NREV} reviews on Google ↗</span></a><a class="tchip" href="{NEXTDOOR}" target="_blank" rel="noopener">Nextdoor Neighborhood Favorite 2023 &amp; 2024 ↗</a></div>
+rvp+=f'''<section class="sec"><div class="wrap"><div class="trust" style="margin:0 0 30px"><a class="tchip gbp" href="{GBP}" target="_blank" rel="noopener">{stars(RATING)} <span>{RATING} average · {NREV} reviews on Google ↗</span></a><a class="btn teal gbp" href="{GBP}" target="_blank" rel="noopener">See our Google reviews ↗</a><a class="tchip" href="{NEXTDOOR}" target="_blank" rel="noopener">Nextdoor Neighborhood Favorite 2023 &amp; 2024 ↗</a></div>
 <div class="rv">{''.join(rq(r) for r in REVS[:3])}{rq(EXTRA_REV)}{''.join(rq(r) for r in REVS[3:])}
 <blockquote class="rq" data-r><span class="chip">Nextdoor recommendation</span><p>Prime Care Dental: Drs Mary and Claire.</p><footer><b>K. F., Fruit Cove</b><span>Nextdoor · Jan 2022</span></footer></blockquote></div>
 <p class="kick" style="margin-top:50px">What reviewers mention most</p><div class="topics">{''.join(f'<span class="chip">{t} · {n}</span>' for t,n in TOPICS)}</div><p class="note">Topics and counts as Google groups them.</p></div></section>
@@ -263,7 +263,7 @@ con+=f'''<section class="sec"><div class="wrap cgrid"><div class="info" data-r="
 <div><dt>Call</dt><dd><a class="bigtel" href="{TEL}">{PHONE}</a></dd></div>
 <div><dt>Address</dt><dd>{ST}<br>{CITY}, {REGION} {ZIP}<br><a href="{DIR}" target="_blank" rel="noopener">Get directions ↗</a></dd></div>
 <div><dt>Fax</dt><dd>{FAX}</dd></div><div><dt>Email</dt><dd><a href="mailto:{EMAIL}">{EMAIL}</a></dd></div>
-<div><dt>Right now</dt><dd>{status_chip()}</dd></div></dl></div>
+<div><dt>On Google</dt><dd><a class="btn teal gbp" href="{GBP}" target="_blank" rel="noopener">Find us on Google · {RATING}★ ({NREV}) ↗</a></dd></div><div><dt>Right now</dt><dd>{status_chip()}</dd></div></dl></div>
 <div class="map" data-r="r"><iframe src="{MAPEMBED}" title="Map: {NAME}, {ADDR}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div></div></section>
 <section class="sec paper" id="request"><div class="wrap split" style="align-items:start"><div><p class="kick">Request a time</p><h2>Tell us what time <span class="it">works for you.</span></h2>
 <p class="lead">This form doesn’t book anything by itself. It opens a pre-filled email to the office, and they’ll contact you to confirm. To book right away, call {PHONE}.</p>
@@ -296,6 +296,7 @@ This is a design preview by RGWebD, built from public sources. It isn't the prac
 - Address: {ADDR} (inside {PLAZA})
 - Phone: {PHONE} · Fax: {FAX} · Email (from their Nextdoor page): {EMAIL}
 - Hours (Google): {hrs}. Their older website lists Thursday until 5 PM; Nextdoor lists 8:45 AM–5 PM Mon–Thu. Call to confirm.
+- Google Business Profile: {GBP} (share link {GBP_SHORT})
 - Rating: {RATING}/5 from {NREV} Google reviews. Nextdoor Neighborhood Favorite 2023 and 2024.
 - Services (from their website): {", ".join(s[1] for s in SERVICES)}; "additional services" on request.
 - Payment (from their website): cash, personal checks, money orders, most major credit cards; payment at time of service; CareCredit financing. Insurance: contact the office.
