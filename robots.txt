@@ -1,0 +1,5 @@
+# Design preview by RGWebD. Every page carries a noindex meta tag.
+User-agent: *
+Allow: /
+
+Sitemap: https://rgwebd.github.io/primecaredental-demo/sitemap.xml
