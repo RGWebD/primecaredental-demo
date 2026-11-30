@@ -162,7 +162,7 @@ INTRO=f'''<div class="door" id="door" aria-hidden="true"><div class="leaf">{ETCH
 home=f'''<section class="hero" data-par><span class="giant" aria-hidden="true">Smile</span><div class="wrap grid">
 <div><p class="kick">General &amp; cosmetic dentistry · Orange Park, FL</p>
 <h1><span class="ln"><span>Dental care</span></span><span class="ln"><span>you stay with</span></span><span class="ln"><span class="it">for years.</span></span></h1>
-<p class="lead">{NAME} is Dr. Mary Rose Alon-Alon and Dr. Claire Alon-Alon Sayoc, an independent practice in Suite 306 on Kingsley Avenue. Cleanings and fillings, crowns, veneers and implants, all under one roof.</p>
+<p class="lead">{NAME} is the independent practice of Dr. Mary Rose Alon-Alon and Dr. Claire Alon-Alon Sayoc, in Suite 306 on Kingsley Avenue. Cleanings and fillings, crowns, veneers and implants, all under one roof.</p>
 <div class="ctas">{call_btn(cls="call xl")}{req_btn()}</div>
 <div class="trust"><a class="tchip" href="reviews.html">{stars(RATING)} <span>{RATING} · {NREV} Google reviews</span></a><span class="tchip">{status_chip()}</span></div></div>
 <figure class="arch" style="margin:0"><span class="ring" aria-hidden="true"></span><div class="frame">{pic("suite-306-door","The glass front door of Suite 306, lettered Prime Care Dental with both doctors' names",eager=True)}{SPK}</div>
@@ -191,7 +191,7 @@ home=f'''<section class="hero" data-par><span class="giant" aria-hidden="true">S
 {cta('Ready when <span class="it">you are.</span>','Call the front desk to book. Prefer to write? Send a request and the office can call you back.')}'''
 FAQ=[('Where is Prime Care Dental?',f'{ADDR}, inside {PLAZA} on Kingsley Avenue in Orange Park.'),
 ('What are the office hours?','Google lists Monday to Wednesday 8:30 AM–5 PM and Thursday 8:30 AM–12 PM, closed Friday to Sunday. Their older website lists Thursday until 5 PM, so call ahead.'),
-('Who are the dentists?','Dr. Mary Rose Alon-Alon, D.D.S. and Dr. Claire Alon-Alon Sayoc, D.M.D. Both are listed as general practice dentists with active Florida licenses in the federal NPPES registry.'),
+('Who are the dentists?','Dr. Mary Rose Alon-Alon, D.D.S. and Dr. Claire Alon-Alon Sayoc, D.M.D. Both are listed in the federal NPPES registry as general practice dentists with Florida dental licenses.'),
 ('How do I book an appointment?',f'Call {PHONE}. You can also use the request form on the Contact page, which opens a pre-filled email. The office confirms the actual time.'),
 ('What forms of payment do they accept?','Their site lists cash, personal checks, money orders and most major credit cards, with payment expected at the time of service. CareCredit financing is also offered.'),
 ('Do they take my dental insurance?','Their website asks patients to contact the office for insurance details, so call before your visit.'),
@@ -236,7 +236,7 @@ GAL=[('suite-306-door','The front door of Suite 306'),('reception-lobby','Recept
 pat=phero('Patients','Before you <span class="it">come in.</span>','How to book, how to pay, and what the office looks like.','Patients',f'<div class="pf appt" data-tilt><div class="apc" aria-label="Illustrated appointment card"><img src="assets/logo-h-dark-on-light.svg" width="342" height="100" alt="" aria-hidden="true"><p class="ah">Appointment card</p><dl><div><dt>Patient</dt><dd class="ln2"></dd></div><div><dt>Day</dt><dd class="ln2"></dd></div><div><dt>Time</dt><dd class="ln2"></dd></div></dl><p class="af">To schedule or confirm, call <b>{PHONE}</b></p><p class="ad">{ST} · {CITY}, {REGION}</p></div></div>')
 pat+=f'''<section class="sec"><div class="wrap cards" style="grid-template-columns:repeat(3,1fr)">
 <article class="card" data-r data-tilt><div class="ic">{ic("phone")}</div><h3>Booking</h3><p>Call {PHONE} to schedule. You can also send a request from the <a href="contact.html#request">Contact page</a>. It opens a pre-filled email, and the office confirms the time.</p></article>
-<article class="card" data-r data-tilt style="transition-delay:.08s"><div class="ic">{ic("card")}</div><h3>Payment</h3><p>Their site lists {", ".join(PAYMENT[:-1]).lower()}. Payment is expected at the time of service. If your treatment plan needs more comprehensive work, ask about financial arrangements.</p><span class="chip">From their site</span></article>
+<article class="card" data-r data-tilt style="transition-delay:.08s"><div class="ic">{ic("card")}</div><h3>Payment</h3><p>Their site lists {", ".join(PAYMENT[:-2]).lower()} and {PAYMENT[-2].lower()}. Payment is expected at the time of service. If your treatment plan needs more comprehensive work, ask about financial arrangements.</p><span class="chip">From their site</span></article>
 <article class="card" data-r data-tilt style="transition-delay:.16s"><div class="ic">{ic("shield")}</div><h3>Insurance</h3><p>Their website asks patients to contact the office for insurance details. Call before your visit to check your plan.</p></article></div></section>
 <section class="sec dark"><div class="wrap split"><div data-r="l"><p class="kick">Financing</p><h2>CareCredit, <span class="it">when you need it.</span></h2>
 <p class="lead">Prime Care Dental lists CareCredit for treatments your insurance doesn’t cover. Their site describes no-interest* financing or low minimum monthly payment options, and you can apply online.</p>
