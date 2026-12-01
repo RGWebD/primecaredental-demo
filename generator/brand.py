@@ -8,7 +8,7 @@ import cairosvg, math, sys
 from PIL import Image
 from pathlib import Path
 G=Path(__file__).parent; B=G/'brand'; B.mkdir(exist_ok=True)
-INK='#23170F'; MOCHA='#5A3A28'; GOLD='#C9A464'; GOLD2='#E6CB8E'; CREAM='#F7F0E3'; ENAMEL='#FFFDF8'; TEAL='#1F6F68'; FOAM='#BFE3D8'
+INK='#0E2A3B'; OCEAN='#0A7187'; OCEAN2='#0E8FA6'; AQUA='#22B5A6'; MINT='#7EE3D4'; MIST='#EAF3F8'; WHITE='#FFFFFF'; TEAL=OCEAN; FOAM='#CDEFF0'
 SF='/usr/share/fonts/truetype/sand-box/google/'
 BR=instantiateVariableFont(TTFont(SF+'Bricolage Grotesque/BricolageGrotesque-VariableFont_opsz,wdth,wght.ttf'),{'wght':760,'wdth':80,'opsz':96})
 IT=instantiateVariableFont(TTFont(SF+'Inter Tight/InterTight-VariableFont_wght.ttf'),{'wght':600})
@@ -45,7 +45,7 @@ def arc_text(f,s,size,cx,cy,r,track=0):
 TOOTH='M31 14C18.5 14 11.5 24.5 13.4 38.5C15 50.6 21.4 58 23.6 71.5C25.4 82.8 28.6 90 34.2 90C40.4 90 41.6 79.6 43.6 70.4C44.8 64.8 47 62.2 50 62.2C53 62.2 55.2 64.8 56.4 70.4C58.4 79.6 59.6 90 65.8 90C71.4 90 74.6 82.8 76.4 71.5C78.6 58 85 50.6 86.6 38.5C88.5 24.5 81.5 14 69 14C61 14 56.5 18.6 50 18.6C43.5 18.6 39 14 31 14Z'
 SPARK='M0-10C1 -3 3 -1 10 0C3 1 1 3 0 10C-1 3 -3 1 -10 0C-3 -1 -1 -3 0 -10Z'
 ARCH='M8 96V44A42 42 0 0 1 92 44V96Z'   # the arched window/door shape
-def emblem(bg=INK,tooth=GOLD,spark=ENAMEL,rim=GOLD2,bold=False):
+def emblem(bg=OCEAN,tooth=WHITE,spark=AQUA,rim=MINT,bold=False):
     rw=4.2 if bold else 2.6
     return f'''<path d="{ARCH}" fill="{bg}"/><path d="M14 96V44.5A36 36 0 0 1 86 44.5V96" fill="none" stroke="{rim}" stroke-width="{rw}" opacity=".9"/>
 <g transform="translate(50 60) scale({.5 if bold else .46}) translate(-50 -52)"><path d="{TOOTH}" fill="{tooth}"/></g>
@@ -58,8 +58,8 @@ W=int(max(w1,w2))+6
 def lockup(word=INK,sub=TEAL,emb={}):
     return svg(W,100,f'<g>{emblem(**emb)}</g><path d="{pc}" fill="{word}"/><path d="{dn}" fill="{sub}"/>')
 (B/'logo-h-dark-on-light.svg').write_text(lockup())
-(B/'logo-h-light-on-dark.svg').write_text(lockup(word=ENAMEL,sub=GOLD2,emb=dict(bg=MOCHA)))
-(B/'logo-h-1color.svg').write_text(lockup(word=INK,sub=INK,emb=dict(bg=INK,tooth=CREAM,spark=INK,rim=CREAM)))
+(B/'logo-h-light-on-dark.svg').write_text(lockup(word=WHITE,sub=MINT,emb=dict(bg=OCEAN2)))
+(B/'logo-h-1color.svg').write_text(lockup(word=INK,sub=INK,emb=dict(bg=INK,tooth=WHITE,spark=INK,rim=WHITE)))
 # stacked: arched "PRIME CARE" over emblem, "DENTAL" below (echoes the Suite 306 door)
 SW=320
 arc=arc_text(BR,'PRIME CARE',38,SW/2,206,132,track=3)
@@ -67,21 +67,21 @@ dn2,w4=text_path(BR,'DENTAL',40,0,0,track=5)
 stack=f'<path d="{arc}" fill="{INK}"/><g transform="translate({SW/2-55} 84) scale(1.1)">{emblem()}</g><path transform="translate({(SW-w4)/2} 236)" d="{dn2}" fill="{INK}"/>'
 (B/'logo-stacked.svg').write_text(svg(SW,246,stack))
 (B/'emblem.svg').write_text(svg(100,100,emblem()))
-(B/'emblem-light.svg').write_text(svg(100,100,emblem(bg=CREAM,tooth=MOCHA,spark=GOLD,rim=GOLD)))
+(B/'emblem-light.svg').write_text(svg(100,100,emblem(bg=INK,tooth=WHITE,spark=MINT,rim=AQUA)))
 fav=svg(100,100,emblem(bold=True))
 (B/'favicon.svg').write_text(fav)
 for s in (16,32,180,512):
     cairosvg.svg2png(bytestring=fav.encode(),write_to=str(B/f'fav-{s}.png'),output_width=s,output_height=s)
 Image.open(B/'fav-512.png').save(B/'favicon.ico',sizes=[(16,16),(32,32),(48,48)])
 inner=lambda f: open(B/f).read().split('>',1)[1].rsplit('<',1)[0]
-sheet=f'''<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900"><rect width="1400" height="900" fill="{CREAM}"/>
+sheet=f'''<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900"><rect width="1400" height="900" fill="{MIST}"/>
 <g transform="translate(70 70) scale(1.5)">{inner("logo-h-dark-on-light.svg")}</g>
 <rect x="740" y="40" width="620" height="260" rx="24" fill="{INK}"/><g transform="translate(780 110) scale(1.3)">{inner("logo-h-light-on-dark.svg")}</g>
 <g transform="translate(70 340) scale(1.1)">{inner("logo-stacked.svg")}</g>
-<g transform="translate(500 380) scale(1.8)">{emblem()}</g><g transform="translate(720 380) scale(1.8)">{emblem(bg=CREAM,tooth=MOCHA,spark=GOLD,rim=GOLD)}</g>
-<g transform="translate(940 380) scale(1.8)">{emblem(bg=INK,tooth=CREAM,spark=INK,rim=CREAM)}</g>
+<g transform="translate(500 380) scale(1.8)">{emblem()}</g><g transform="translate(720 380) scale(1.8)">{emblem(bg=INK,tooth=WHITE,spark=MINT,rim=AQUA)}</g>
+<g transform="translate(940 380) scale(1.8)">{emblem(bg=INK,tooth=WHITE,spark=INK,rim=WHITE)}</g>
 <g transform="translate(1160 380) scale(.32)">{emblem(bold=True)}</g><g transform="translate(1210 380) scale(.16)">{emblem(bold=True)}</g>
-{''.join(f'<rect x="{70+i*190}" y="700" width="170" height="110" rx="16" fill="{c}" stroke="#0002"/><text x="{78+i*190}" y="840" font-family="monospace" font-size="17" fill="#222">{n} {c}</text>' for i,(n,c) in enumerate([("Espresso",INK),("Mocha",MOCHA),("Champagne",GOLD),("Gilt",GOLD2),("Cream",CREAM),("Lagoon",TEAL),("Seafoam",FOAM)]))}
+{''.join(f'<rect x="{70+i*190}" y="700" width="170" height="110" rx="16" fill="{c}" stroke="#0002"/><text x="{78+i*190}" y="840" font-family="monospace" font-size="17" fill="#222">{n} {c}</text>' for i,(n,c) in enumerate([("Deep Navy",INK),("Ocean",OCEAN),("Lagoon",OCEAN2),("Aqua",AQUA),("Mint",MINT),("Mist",MIST),("White",WHITE)]))}
 </svg>'''
 (B/'sheet.svg').write_text(sheet); cairosvg.svg2png(bytestring=sheet.encode(),write_to=str(G.parent/(sys.argv[1] if len(sys.argv)>1 else 'logo_sheet_v1.png')))
 print('W',W)

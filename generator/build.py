@@ -11,7 +11,7 @@ BASE='https://rgwebd.github.io/primecaredental-demo/'
 REPO='/primecaredental-demo/'
 REVS=json.load(open(GEN/'src'/'greviews.json'))
 EXTRA_REV=dict(name=None,age='Feb 2026',src='Google review (via BestProsInTown mirror)',text="An independent dentist office is way better than these corporate dentist offices. I’ve been coming to Dr. Alon Alon since I was 4 years old and I’m 32 now. Along with her staff, Latisha and Ana, have watched me grow into a man. My whole family comes here (both sides). I moved away and tried Aspen Dental and hated it. Now that I’m back in Jacksonville, I’ll always stick with Prime Care.")
-SHADES=['#FFFDF8','#FBF4E6','#F6EDDA','#F1E5CC','#ECDDBF','#E8D6B3','#E3CEA6','#DDC59A']
+SHADES=['#FFFFFF','#F3FAFD','#E7F5FA','#DBF1F6','#CFECF1','#C2E8EB','#B5E3E4','#A7DDDB']   # cool enamel→aqua ramp (no warm shades)
 # ---------- assets ----------
 if OUT.exists():
     for p in OUT.iterdir():
@@ -27,7 +27,7 @@ for f in ['logo-h-dark-on-light.svg','logo-h-light-on-dark.svg','emblem.svg','em
 shutil.copy(GEN/'brand'/'favicon.ico',OUT/'favicon.ico'); shutil.copy(GEN/'brand'/'fav-180.png',OUT/'apple-touch-icon.png'); shutil.copy(GEN/'brand'/'fav-512.png',A/'icon-512.png')
 ETCH=(GEN/'brand'/'door-etch.svg').read_text()
 # OG image: door photo + logo panel
-og=Image.new('RGB',(1200,630),(35,23,15)); ph=Image.open(GEN/'img'/'suite-306-door.webp').convert('RGB')
+og=Image.new('RGB',(1200,630),(14,42,59)); ph=Image.open(GEN/'img'/'suite-306-door.webp').convert('RGB')
 W,H=ph.size; ph=ph.crop((int(W*.1),0,int(W*.1)+int(H*560/630),H)).resize((560,630),Image.LANCZOS); og.paste(ph,(640,0))
 dr=ImageDraw.Draw(og)
 SF='/usr/share/fonts/truetype/sand-box/google/'
@@ -40,8 +40,8 @@ def tf(path,sz,var=None):
 fb=tf(SF+'Bricolage Grotesque/BricolageGrotesque-VariableFont_opsz,wdth,wght.ttf',92,[96,78,800])
 fi=tf(SF+'Instrument Serif/InstrumentSerif-Italic.ttf',50); fs=tf(SF+'Inter Tight/InterTight-VariableFont_wght.ttf',27)
 mk=Image.open(GEN/'brand'/'fav-512.png').convert('RGBA').resize((110,110)); og.paste(mk,(60,60),mk)
-dr.text((60,205),'Prime Care',font=fb,fill=(255,253,248)); dr.text((62,300),'Dental',font=fi,fill=(230,203,142))
-dr.text((62,400),'Suite 306 · Kingsley Ave · Orange Park, FL',font=fs,fill=(230,220,205)); dr.text((62,446),f'★ {RATING} · {NREV} Google reviews',font=fs,fill=(230,203,142))
+dr.text((60,205),'Prime Care',font=fb,fill=(255,255,255)); dr.text((62,300),'Dental',font=fi,fill=(126,227,212))
+dr.text((62,400),'Suite 306 · Kingsley Ave · Orange Park, FL',font=fs,fill=(214,230,239)); dr.text((62,446),f'★ {RATING} · {NREV} Google reviews',font=fs,fill=(126,227,212))
 og.save(A/'og-image.jpg',quality=86)
 DIM={}
 def dims(n):
@@ -130,7 +130,7 @@ def page(fn,title,desc,body,lds=(),intro=''):
 <title>{e(title)}</title><meta name="description" content="{e(desc)}"><meta name="robots" content="noindex"><link rel="canonical" href="{can}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="{NAME}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{can}"><meta property="og:image" content="{BASE}assets/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(title)}"><meta name="twitter:description" content="{e(desc)}"><meta name="twitter:image" content="{BASE}assets/og-image.jpg">
-<meta name="theme-color" content="#23170F"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon.ico" sizes="any"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#0A7187"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon.ico" sizes="any"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/bricolage-var.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/styles.css">{ld}
 <script type="application/json" id="hours-data">{json.dumps([[d,o,c] for d,o,c in HOURS])}</script></head>
 <body>{intro}{hdr(fn)}<main id="main">{body}</main>{ftr()}

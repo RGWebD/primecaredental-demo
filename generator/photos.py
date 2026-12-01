@@ -22,4 +22,13 @@ l.save(O/'reception-lobby.webp',quality=82)
 op=Image.open(R/'lp'/'l02.jpg').convert('RGB'); op.save(O/'treatment-room.webp',quality=86)
 # waiting chairs: drop the black table in the foreground
 w=Image.open(R/'lp'/'l03.jpg').convert('RGB').crop((0,0,750,770)); w.save(O/'waiting-room.webp',quality=86)
-for f in sorted(O.glob('*.webp')): print(f.name, Image.open(f).size)
+# neutralize warm/yellow indoor light: partial gray-world white balance (colour correction only, no content change)
+from PIL import ImageStat, ImageEnhance
+def cool_wb(path,strength=.6,q=86):
+    im=Image.open(path).convert('RGB'); r,g,b=ImageStat.Stat(im).mean; gm=(r+g+b)/3
+    k=[1+strength*(gm/c-1) for c in (r,g,b)]
+    ch=[c.point(lambda v,kk=kk:min(255,int(v*kk+.5))) for c,kk in zip(im.split(),k)]
+    im=Image.merge('RGB',ch); im=ImageEnhance.Brightness(im).enhance(1.04)
+    im.save(path,quality=q)
+for f in sorted(O.glob('*.webp')): cool_wb(f)
+for f in sorted(O.glob('*.webp')): print(f.name, Image.open(f).size, [round(x) for x in ImageStat.Stat(Image.open(f)).mean])
